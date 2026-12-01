@@ -210,7 +210,7 @@
     function setActive() {
       let current = sections[0].id;
       for (const sec of sections) if (sec.getBoundingClientRect().top <= 140) current = sec.id;
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = 'contact';
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) current = 'contact';
       navLinks.forEach(a => {
         const on = a.getAttribute('href') === '#' + current;
         a.classList.toggle('bg-black', on);
