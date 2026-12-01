@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificates | Subechha Karki</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['"Playfair Display"', 'serif'] } } },
+    };
+  </script>
+</head>
+<body class="bg-white text-black font-sans">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="fixed top-4 inset-x-0 z-50 flex justify-center px-4">
+    <ul class="flex gap-1 sm:gap-3 bg-white border border-gray-200 shadow-sm rounded-full px-2 sm:px-3 py-2 text-xs sm:text-sm overflow-x-auto max-w-full">
+      <li><a href="index.html#home" class="block px-3 py-1.5 rounded-full hover:bg-gray-100 whitespace-nowrap">Home</a></li>
+      <li><a href="index.html#about" class="block px-3 py-1.5 rounded-full hover:bg-gray-100 whitespace-nowrap">About</a></li>
+      <li><a href="index.html#projects" class="block px-3 py-1.5 rounded-full hover:bg-gray-100 whitespace-nowrap">Projects</a></li>
+      <li><a href="index.html#skills" class="block px-3 py-1.5 rounded-full hover:bg-gray-100 whitespace-nowrap">Skills</a></li>
+      <li><a href="certificates.html" class="block px-3 py-1.5 rounded-full bg-black text-white whitespace-nowrap">Certificates</a></li>
+      <li><a href="index.html#contact" class="block px-3 py-1.5 rounded-full hover:bg-gray-100 whitespace-nowrap">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 pt-32 pb-20">
+
+    <!-- ============ HEADER ============ -->
+    <span class="inline-block bg-gray-200 text-xs px-3 py-1 rounded-full mb-6">• 12 certificates</span>
+    <h1 class="text-5xl md:text-6xl font-extrabold leading-tight">Proof of Learning</h1>
+    <p class="font-serif text-2xl md:text-3xl mt-4">Every certificate tells a story of growth.</p>
+    <hr class="border-gray-500 mt-8 max-w-md" />
+
+    <!-- ============ HIGHLIGHTS ============ -->
+    <section class="pt-16">
+      <h2 class="text-3xl font-extrabold mb-10">Highlights</h2>
+      <div id="highlights" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+    </section>
+
+    <!-- ============ ALL CERTIFICATES ============ -->
+    <section class="pt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+        <h2 class="text-3xl font-extrabold">All Certificates</h2>
+        <div id="filters" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div id="all" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- ADDING REAL CERTIFICATE IMAGES:
+         Save each certificate as a .jpg in images/certificates/ using the "s" name below
+         (e.g. images/certificates/ielts-academic.jpg). It replaces the preview automatically. -->
+  </main>
+
+  <footer class="text-center text-xs text-gray-400 py-8 border-t border-gray-100">
+    © 2026 Subechha Karki
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 backdrop-blur-sm px-4" role="dialog" aria-modal="true">
+    <button id="lb-close" aria-label="Close" class="absolute top-4 right-5 text-white text-3xl leading-none hover:opacity-70">&times;</button>
+    <button id="lb-prev" aria-label="Previous" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white text-2xl">&#8249;</button>
+    <button id="lb-next" aria-label="Next" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white text-2xl">&#8250;</button>
+    <div class="w-full max-w-4xl text-center">
+      <h3 id="lb-title" class="font-serif text-white text-2xl md:text-3xl mb-5"></h3>
+      <div id="lb-media"></div>
+      <p id="lb-meta" class="text-gray-300 text-sm mt-5"></p>
+    </div>
+  </div>
+
+  <script>
+    // s = image file name in images/certificates/ (without .jpg), u = verify link, hl = show in Highlights
+    const certs = [
+      { t: "IELTS Academic: Overall 8.0", i: "British Council", d: "Mar 2025", s: "ielts-academic", hl: true, g: "Other" },
+      { t: "Nobel Fundamentals Internship", i: "Nobel Learning PBC", d: "2025", s: "nobel-internship", hl: true, g: "Other" },
+      { t: "Operating Systems: Overview, Administration, and Security", i: "IBM", d: "Nov 2026", s: "ibm-operating-systems", u: "https://coursera.org/verify/A2CCVSIPXLCF", hl: true, g: "IBM" },
+      { t: "SQL (Intermediate)", i: "HackerRank", d: "Nov 2026", s: "sql-intermediate", u: "https://www.hackerrank.com/certificates/74c991d4fe90", hl: true, g: "HackerRank" },
+      { t: "Introduction to Cybersecurity Tools &amp; Cyberattacks", i: "IBM", d: "Oct 2026", s: "ibm-cybersecurity-tools", u: "https://www.coursera.org/account/accomplishments/records/F5PHYF78RJDR", g: "IBM" },
+      { t: "Introduction to Cybersecurity Essentials", i: "IBM", d: "Oct 2026", s: "ibm-cybersecurity-essentials", u: "https://www.coursera.org/account/accomplishments/records/TRYZ3CMYY7X6", g: "IBM" },
+      { t: "Java (Basic)", i: "HackerRank", d: "Aug 2026", s: "java-basic", u: "https://www.hackerrank.com/certificates/271c56c24c59", g: "HackerRank" },
+      { t: "SQL (Basic)", i: "HackerRank", d: "Aug 2026", s: "sql-basic", u: "https://www.hackerrank.com/certificates/0307754af30b", g: "HackerRank" },
+      { t: "Getting Started with AI on Jetson Nano", i: "NVIDIA", d: "Jun 2026", s: "nvidia-jetson-nano", g: "Other" },
+      { t: "Python (Basic)", i: "HackerRank", d: "Mar 2026", s: "python-basic", u: "https://www.hackerrank.com/certificates/c3716aa5715b", g: "HackerRank" },
+      { t: "JavaScript (Basic)", i: "HackerRank", d: "", s: "javascript-basic", g: "HackerRank" },
+      { t: "Rivers of the World (International Programme)", i: "British Council", d: "2019", s: "rivers-of-the-world", g: "Other" },
+    ];
+
+    // Certificate visual: a clean preview, replaced by the real image if images/certificates/<s>.jpg exists
+    function media(c, big) {
+      return `
+        <div class="relative w-full aspect-[1.414/1] overflow-hidden rounded-xl border border-gray-200 bg-[#fbfaf7] shadow-sm">
+          <div class="absolute ${big ? 'inset-4' : 'inset-2'} border border-gray-300 rounded-lg flex flex-col items-center justify-center text-center px-4">
+            <p class="uppercase text-gray-400 ${big ? 'text-xs tracking-[0.4em]' : 'text-[9px] tracking-[0.3em]'}">Certificate</p>
+            <p class="font-serif font-bold text-gray-900 leading-snug mt-2 ${big ? 'text-3xl md:text-4xl max-w-xl' : 'text-sm'}">${c.t}</p>
+            <div class="${big ? 'w-24 my-5' : 'w-10 my-2'} h-px bg-gray-300"></div>
+            <p class="text-gray-600 ${big ? 'text-base' : 'text-[11px]'}">Subechha Karki</p>
+            <p class="uppercase text-gray-400 tracking-wider ${big ? 'text-xs mt-6' : 'text-[9px] mt-2'}">${c.i}${c.d ? ' · ' + c.d : ''}</p>
+          </div>
+          <img src="images/certificates/${c.s}.jpg" alt="${c.t} certificate" class="absolute inset-0 w-full h-full object-contain bg-white" onerror="this.remove()" />
+        </div>`;
+    }
+
+    function card(c, idx) {
+      return `
+        <div class="group text-center">
+          <button type="button" data-open="${idx}" class="block w-full transition group-hover:-translate-y-1">${media(c, false)}</button>
+          <h3 class="font-semibold mt-4 leading-snug">${c.t}</h3>
+          <p class="text-sm text-gray-500 mt-1">${c.i}</p>
+          ${c.u ? `<a href="${c.u}" target="_blank" class="inline-block text-sm underline mt-1 hover:opacity-60">Credential</a>` : ''}
+          ${c.d ? `<p class="text-xs text-gray-400 mt-1">${c.d}</p>` : ''}
+        </div>`;
+    }
+
+    const hlEl = document.getElementById('highlights');
+    const allEl = document.getElementById('all');
+    hlEl.innerHTML = certs.map((c, i) => c.hl ? card(c, i) : '').join('');
+
+    let filter = 'All';
+    const groups = ['All', 'HackerRank', 'IBM', 'Other'];
+    function renderAll() {
+      allEl.innerHTML = certs.map((c, i) => (filter === 'All' || c.g === filter) ? card(c, i) : '').join('');
+      document.getElementById('filters').innerHTML = groups.map(g =>
+        `<button type="button" data-filter="${g}" class="rounded-full px-4 py-1.5 text-sm border border-black ${g === filter ? 'bg-black text-white' : 'hover:bg-gray-100'}">${g}</button>`
+      ).join('');
+    }
+    renderAll();
+
+    document.addEventListener('click', e => {
+      const f = e.target.closest('[data-filter]');
+      if (f) { filter = f.dataset.filter; renderAll(); return; }
+      const o = e.target.closest('[data-open]');
+      if (o) openLb(+o.dataset.open);
+    });
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    let cur = 0;
+    function openLb(i) {
+      cur = (i + certs.length) % certs.length;
+      const c = certs[cur];
+      document.getElementById('lb-title').innerHTML = c.t;
+      document.getElementById('lb-media').innerHTML = media(c, true);
+      document.getElementById('lb-meta').innerHTML =
+        `${c.i}${c.d ? ' · ' + c.d : ''}${c.u ? ` · <a href="${c.u}" target="_blank" class="underline text-white hover:opacity-70">View credential</a>` : ''}`;
+      lb.classList.remove('hidden'); lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb() { lb.classList.add('hidden'); lb.classList.remove('flex'); document.body.style.overflow = ''; }
+    document.getElementById('lb-close').onclick = closeLb;
+    document.getElementById('lb-prev').onclick = () => openLb(cur - 1);
+    document.getElementById('lb-next').onclick = () => openLb(cur + 1);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', e => {
+      if (lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') openLb(cur - 1);
+      if (e.key === 'ArrowRight') openLb(cur + 1);
+    });
+  </script>
+</body>
+</html>
